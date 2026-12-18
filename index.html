@@ -29,6 +29,7 @@ a{color:inherit}.wrap{max-width:1200px;margin:0 auto}.band{padding:clamp(56px,7v
 .pill i{width:40px;height:40px;border-radius:50%;background:var(--g2);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px;transition:transform .2s}
 .pill:hover i{transform:translateX(3px)}.pill.green{background:var(--g2);color:#fff}.pill.green i{background:#fff;color:var(--g2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.t-mouse{display:none}@media(hover:hover) and (pointer:fine){.t-mouse{display:inline}.t-touch{display:none}}
 </style>
 <link rel="stylesheet" href="gapp.css?v=1">
 </head>
@@ -87,7 +88,7 @@ nav .pill{min-height:46px;font-size:14px}nav .pill i{width:32px;height:32px;font
    <p class="sub">Anúncios no Instagram, Facebook e Google com cada contato rastreado do clique até a venda. Você atende, a gente traz o cliente.</p>
    <div class="cta"><a class="pill js-contato" href="#contato">Quero um diagnóstico grátis <i>→</i></a><small>São Luís – MA · atendemos todo o Brasil</small></div>
   </div>
-  <nav id="orb3d" aria-label="Navegação 3D"><a class="hot" href="#metodo">Método</a><a class="hot" href="#servicos">Serviços</a><a class="hot" href="#planos">Planos</a><a class="hot" href="#app">Apps de venda</a><a class="hot js-contato" href="#contato">Diagnóstico grátis</a><span class="tag">TOQUE NUM PONTO PARA NAVEGAR</span></nav>
+  <nav id="orb3d" aria-label="Navegação 3D"><a class="hot" href="#metodo">Método</a><a class="hot" href="#servicos">Serviços</a><a class="hot" href="#planos">Planos</a><a class="hot" href="#app">Apps de venda</a><a class="hot js-contato" href="#contato">Diagnóstico grátis</a><span class="tag"><span class="t-touch">TOQUE</span><span class="t-mouse">CLIQUE</span> NUM PONTO PARA NAVEGAR</span></nav>
  </div>
  <div class="nums"><div><b>01</b><span>Tráfego pago</span></div><div><b>02</b><span>Instagram profissional</span></div><div><b>03</b><span>Sites de captação</span></div><div><b>04</b><span>CRM e relatórios</span></div></div>
 </header>
@@ -393,18 +394,18 @@ if(box&&window.THREE){try{
  box.addEventListener('pointerup',()=>drag=false);
  box.addEventListener('pointermove',e=>{if(drag){vy=(e.clientX-lx)*.006;vx=(e.clientY-ly)*.006;lx=e.clientX;ly=e.clientY}});
  addEventListener('mousemove',e=>{tx=(e.clientX/innerWidth-.5)*.5;ty=(e.clientY/innerHeight-.5)*.4});
- const fit=()=>{r.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix()};new ResizeObserver(fit).observe(box);fit();
+ let redraw=null;const fit=()=>{r.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix();if(still&&redraw)redraw()};new ResizeObserver(fit).observe(box);fit();
  let t=0,vis=true,hold=false;box.querySelectorAll('.hot').forEach(h=>{h.addEventListener('pointerenter',()=>hold=true);h.addEventListener('pointerleave',()=>hold=false);h.addEventListener('focus',()=>hold=true);h.addEventListener('blur',()=>hold=false)});new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(box);
- const draw=()=>{if(vis){if(!hold)t+=.01;
+ const draw=()=>{if(vis){if(!hold&&!still)t+=.01;g.updateMatrixWorld(true);cam.updateMatrixWorld();
   g.rotation.y+=(hold?0:.004)+vy;g.rotation.x+=vx;vy*=.92;vx*=.92;
   g.position.x+=(tx-g.position.x)*.05;g.position.y+=(-ty-g.position.y)*.05;
   core.rotation.x=t*.6;core.rotation.z=t*.3;const s=1+Math.sin(t*2)*.03;core.scale.set(s,s,s);
   r1.rotation.z=t*.5;r2.rotation.z=-t*.35;
-  dots.forEach(d=>{const a=d.a+t*.25;d.m.position.set(Math.cos(a)*d.rad,Math.sin(a)*d.rad,0);d.m.getWorldPosition(pv);const z=pv.z;pv.project(cam);d.h.style.left=((pv.x+1)/2*W())+'px';d.h.style.top=((1-pv.y)/2*H())+'px';d.h.style.opacity=z<-.6?.35:1;d.h.style.zIndex=z<0?1:3});
+  dots.forEach(d=>{const a=d.a+t*.25;d.m.position.set(Math.cos(a)*d.rad,Math.sin(a)*d.rad,0);d.m.getWorldPosition(pv);const z=pv.z;pv.project(cam);d.h.style.left=((pv.x+1)/2*W())+'px';d.h.style.top=((1-pv.y)/2*H())+'px';d.h.style.opacity=(z<-.6&&!still)?.35:1;d.h.style.zIndex=z<0?1:3});
   pts.rotation.y=-t*.08;pts.rotation.x=t*.03;fibers.material.opacity=.4+Math.sin(t*1.5)*.15;
   r.render(sc,cam)}
   if(!still)requestAnimationFrame(draw)};
- draw();
+ redraw=draw;draw();
 }catch(e){console.warn(e)}}
 }
 </script>
