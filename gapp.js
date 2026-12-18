@@ -163,7 +163,7 @@ function App(root, opts = {}) {
 function init() {
   const mini = document.getElementById('gmini'); if (!mini) return;
   const demo = App(mini.querySelector('.gs'));
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = false;
   let vis = true, paused = false, step = 0;
   new IntersectionObserver(e => vis = e[0].isIntersecting).observe(mini);
   const plan = [[0],[1],[1,'lanc'],[3],[4],[4,'scan'],[2],[5]];

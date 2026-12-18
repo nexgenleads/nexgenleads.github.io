@@ -90,6 +90,6 @@ html.glock{overflow:hidden}
 .ga-found small{display:block;font-size:10px;letter-spacing:2px;color:var(--ok);font-weight:700}.ga-found>b{display:block;font-size:20px;margin:4px 0}.ga-found>span{color:var(--mu);font-size:13px}
 .ga-found .row{display:flex;gap:8px;margin:14px 0 6px}.ga-found .row div{flex:1;border:1px solid var(--ln);border-radius:14px;padding:10px;background:var(--cd)}.ga-found .row b{font-size:20px}.ga-found .row small{color:var(--mu)}
 @keyframes gin{from{opacity:0;transform:scale(.9)}}
-@media(prefers-reduced-motion:reduce){.gtap,.ga-cam .fr i{animation:none}.ga-scr.in,.ga-bar i,.ga-chart i,.ga-fin i{transition:none}}
+
 .gtap{bottom:-30px}
 .ga-found .ga-btn{width:100%;margin-top:10px}

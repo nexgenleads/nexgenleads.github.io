@@ -28,10 +28,10 @@ a{color:inherit}.wrap{max-width:1200px;margin:0 auto}.band{padding:clamp(56px,7v
 .pill{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 8px 0 24px;border-radius:40px;background:#fff;color:#050a16;font-weight:700;text-decoration:none;white-space:nowrap}
 .pill i{width:40px;height:40px;border-radius:50%;background:var(--g2);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px;transition:transform .2s}
 .pill:hover i{transform:translateX(3px)}.pill.green{background:var(--g2);color:#fff}.pill.green i{background:#fff;color:var(--g2)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
 .t-mouse{display:none}@media(hover:hover) and (pointer:fine){.t-mouse{display:inline}.t-touch{display:none}}
 </style>
-<link rel="stylesheet" href="gapp.css?v=1">
+<link rel="stylesheet" href="gapp.css?v=2">
 </head>
 <body>
 
@@ -157,7 +157,7 @@ nav .pill{min-height:46px;font-size:14px}nav .pill i{width:32px;height:32px;font
 @keyframes bar{from{transform:scaleY(.45)}to{transform:scaleY(1)}}.bgdash .bars i{transform-origin:bottom}
 .bgdash .ln{height:10px;border-radius:6px;background:#a9c8ff;margin-top:12px;opacity:.7}
 @keyframes scan{from{top:12px}to{top:74px}}
-@media(prefers-reduced-motion:reduce){.appg .bgdash,.bgdash .bars i{animation:none}}
+
 @media(max-width:900px){.appg .bgdash{width:700px;inset:-20px -260px auto auto}}
 
 </style>
@@ -361,7 +361,7 @@ document.getElementById('faq').innerHTML = faq.map(([q,a]) => `<details><summary
 <script>
 {
 const box=document.getElementById('orb3d');
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still=false;
 if(box&&window.THREE){try{
  const W=()=>box.clientWidth,H=()=>box.clientHeight;
  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W(),H());box.prepend(r.domElement);
@@ -410,6 +410,6 @@ if(box&&window.THREE){try{
 }
 </script>
 <div class="gmodal" id="gmodal" hidden role="dialog" aria-modal="true" aria-label="App Gestor, demonstração interativa"><div class="gbox"><div class="gframe"><div class="gclip"><div class="gs"></div></div></div><div class="gbar"><button class="grs" type="button">Recomeçar</button><button class="gx" type="button">Fechar ✕</button></div></div></div>
-<script src="gapp.js?v=1"></script>
+<script src="gapp.js?v=2"></script>
 </body>
 </html>
