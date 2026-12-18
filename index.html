@@ -123,17 +123,39 @@ nav .pill{min-height:46px;font-size:14px}nav .pill i{width:32px;height:32px;font
 <style>
 .appg{max-width:1400px;margin:0 auto 40px;border-radius:44px;padding:56px 48px;background:radial-gradient(ellipse 70% 90% at 100% 0%,rgba(47,123,255,.35),transparent 60%),#07122b;border:1px solid var(--line);color:#e8f0ff}
 .appg .kicker{color:#a9c8ff}.appg h2{color:#fff}.appg>p{max-width:640px;color:#cfe0ff;font-size:18px;line-height:1.55;margin:14px 0 30px}
-.appg .feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:32px}
+.appg .row{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.appg .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:32px}
+.gph{width:300px;margin:0 auto;border-radius:44px;padding:14px;background:#0b1110;border:1px solid #24413b;box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 6px #111a18}
+.gph .in{border-radius:32px;background:#0f1715;padding:20px 16px;font-family:inherit;color:#e6f3ef}
+.gph .hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}.gph .lg{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#2bd49a,#1a7a63);display:grid;place-items:center;font-weight:900;color:#06140f}
+.gph .hd small{display:block;font-size:10px;letter-spacing:3px;color:#8fb5aa}.gph .hd b{font-size:20px}
+.gph .tabs{display:flex;gap:6px;font-size:11px;color:#8fb5aa;margin-bottom:12px;overflow:hidden}.gph .tabs span{padding:6px 9px;border-radius:10px}.gph .tabs .on{background:#1f6f5f;color:#fff}
+.gph .big{border-radius:20px;padding:16px;background:linear-gradient(140deg,#1f6f5f,#13332c);margin-bottom:10px}.gph .big small{font-size:9px;letter-spacing:2px;color:#cfe9e1}.gph .big b{display:block;font-size:30px;margin:4px 0}.gph .bar{height:6px;border-radius:6px;background:#2b4a43;overflow:hidden}.gph .bar i{display:block;height:100%;width:95%;background:#d7ece6}
+.gph .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.gph .two div{border:1px solid #24413b;border-radius:16px;padding:10px}.gph .two small{font-size:8px;letter-spacing:1.5px;color:#8fb5aa}.gph .two b{display:block;font-size:17px;color:#f0a35a}.gph .two .g b{color:#2bd49a}
+.gph .al{border:1px solid #24413b;border-radius:14px;padding:9px 11px;font-size:11px;margin-top:6px}.gph .al:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#ef5b5b;margin-right:7px}
+.gph .ex{text-align:center;font-size:10px;color:#8fb5aa;margin-top:10px}
 .appg .feat div{background:rgba(255,255,255,.05);border:1px solid rgba(169,200,255,.18);border-radius:22px;padding:22px}
 .appg .feat b{display:block;color:#fff;font-size:18px;margin:10px 0 6px}.appg .feat span{color:#cfe0ff;font-size:15px;line-height:1.45}
-@media(max-width:900px){.appg{padding:40px 24px;border-radius:32px}.appg .feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.appg{padding:40px 24px;border-radius:32px}.appg .row{grid-template-columns:1fr}}
 @media(max-width:520px){.appg .feat{grid-template-columns:1fr}}
 </style>
 <section class="band" id="app" style="padding-top:0"><div class="wrap"><div class="appg">
  <span class="kicker">Novo · App Gestor</span><h2>Seu negócio inteiro na palma da mão</h2>
- <p>Além de trazer clientes, a Nexgen entrega o App Gestor: o sistema da sua empresa para controlar estoque, vendas e equipe, com relatórios claros. Funciona no celular e no computador.</p>
+ <p>Além de trazer clientes, a Nexgen entrega o App Gestor: o sistema que já roda em loja de franquia de moda para controlar notas, estoque, vendas, metas e finanças, com alertas e relatórios. Funciona no celular e no computador.</p>
+ <div class="row"><div>
  <div class="feat" id="feat"></div>
  <a class="pill js-app" href="#contato">Quero conhecer o App Gestor <i>→</i></a>
+ </div>
+ <div class="gph" aria-label="Tela do App Gestor com dados de exemplo"><div class="in">
+  <div class="hd"><div class="lg">G</div><div><small>SUA LOJA</small><b>Gestor</b></div></div>
+  <div class="tabs"><span class="on">Início</span><span>NF</span><span>Metas</span><span>Vendas</span><span>Estoque</span></div>
+  <div class="big"><small>DINHEIRO PARADO EM NOTAS</small><b>R$ 12.480</b><div class="bar"><i></i></div></div>
+  <div class="two"><div><small>PARADAS 7+ DIAS</small><b>4 notas</b></div><div class="g"><small>EM ESTOQUE</small><b>1.250 peças</b></div></div>
+  <div class="al">9 campeões de venda sem estoque</div>
+  <div class="al">Meta da semana: 82% batida</div>
+  <div class="ex">Dados de exemplo</div>
+ </div></div>
+ </div>
 </div></div></section>
 <style>
 .pain{background:var(--card);border-radius:44px;max-width:1400px;margin:0 auto}
@@ -258,7 +280,7 @@ const serv = [
  ['CRM de vendas','Painel com cada lead, o que ele quer e quem fechou. Nada se perde no WhatsApp.','<path d="M4 6h16M4 12h16M4 18h10"/>'],
  ['Relatório semanal','Quanto investiu, quantos contatos chegaram, quanto custou cada um e o que vamos mudar.','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>']
 ];
-const feat=[['Controle de estoque','Entradas, saídas e alerta de produto acabando.','<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/>'],['Vendas','Cada venda registrada na hora, por vendedor.','<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h12l2-8H7"/>'],['Relatórios','Faturamento, produtos campeões e metas em gráficos.','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],['Equipe e metas','Cada vendedor vê sua meta; o gestor vê tudo.','<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.5.6 4 2.8 4 6"/>']];
+const feat=[['Notas fiscais','Mostra cada nota sem entrada e quanto dinheiro está parado.','<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>'],['Estoque','Bipe a peça pela câmera, faça inventário e veja o estoque em peças e em reais.','<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/>'],['Vendas','Mais vendidos da semana, do mês e do ano, com lucro bruto.','<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h12l2-8H7"/>'],['Metas da equipe','Cada vendedor acompanha a sua meta; o chefe vê tudo no painel.','<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.5.6 4 2.8 4 6"/>'],['Alertas inteligentes','Avisa campeão de venda sem estoque e produto parado há meses.','<path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z"/><path d="M10 20a2 2 0 0 0 4 0"/>'],['Relatórios e finanças','Previsão de vendas, finanças e relatório para imprimir ou exportar.','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>']];
 if(document.getElementById('feat'))document.getElementById('feat').innerHTML=feat.map(([t,d,p])=>`<div>${ic(p).replace('#2f7bff','#a9c8ff')}<b>${t}</b><span>${d}</span></div>`).join('');
 document.querySelectorAll('.js-app').forEach(a=>{a.href=`https://wa.me/${WHATS}?text=${encodeURIComponent('Olá! Vi o site da Nexgen Leads e quero conhecer o App Gestor (estoque, vendas e relatórios).')}`;a.target='_blank';a.rel='noopener';});
 document.getElementById('cards').innerHTML = serv.map(([t,d,p]) => `<div class="card"><div class="ic">${ic(p)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
