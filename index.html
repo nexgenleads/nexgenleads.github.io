@@ -71,7 +71,7 @@ nav .pill{min-height:46px;font-size:14px}nav .pill i{width:32px;height:32px;font
  <div class="orb"></div>
  <nav>
   <a class="brand" href="#topo"><svg width="38" height="27" viewBox="0 0 300 210" aria-hidden="true"><rect x="20" y="130" width="52" height="70" rx="10" fill="#a9c8ff" opacity=".5"/><rect x="95" y="95" width="52" height="105" rx="10" fill="#a9c8ff" opacity=".75"/><rect x="170" y="55" width="52" height="145" rx="10" fill="#fff"/><path d="M18 108L110 52L160 78L262 14M222 10L270 8L266 56" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg><div>NEX<span>GEN</span><small>LEADS</small></div></a>
-  <ul><li><a href="#metodo">Método</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#planos">Planos</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
+  <ul><li><a href="#metodo">Método</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#planos">Planos</a></li><li><a href="#app">App Gestor</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
   <a class="pill js-contato" href="#contato">Fale com a gente <i>→</i></a>
  </nav>
  <div class="hgrid">
@@ -81,7 +81,7 @@ nav .pill{min-height:46px;font-size:14px}nav .pill i{width:32px;height:32px;font
    <p class="sub">Anúncios no Instagram, Facebook e Google com cada contato rastreado do clique até a venda. Você atende, a gente traz o cliente.</p>
    <div class="cta"><a class="pill js-contato" href="#contato">Quero um diagnóstico grátis <i>→</i></a><small>São Luís – MA · atendemos todo o Brasil</small></div>
   </div>
-  <nav id="orb3d" aria-label="Navegação 3D"><a class="hot" href="#metodo">Método</a><a class="hot" href="#servicos">Serviços</a><a class="hot" href="#planos">Planos</a><a class="hot js-contato" href="#contato">Diagnóstico grátis</a><span class="tag">TOQUE NUM PONTO PARA NAVEGAR</span></nav>
+  <nav id="orb3d" aria-label="Navegação 3D"><a class="hot" href="#metodo">Método</a><a class="hot" href="#servicos">Serviços</a><a class="hot" href="#planos">Planos</a><a class="hot" href="#app">App Gestor</a><a class="hot js-contato" href="#contato">Diagnóstico grátis</a><span class="tag">TOQUE NUM PONTO PARA NAVEGAR</span></nav>
  </div>
  <div class="nums"><div><b>01</b><span>Tráfego pago</span></div><div><b>02</b><span>Instagram profissional</span></div><div><b>03</b><span>Sites de captação</span></div><div><b>04</b><span>CRM e relatórios</span></div></div>
 </header>
@@ -120,6 +120,21 @@ nav .pill{min-height:46px;font-size:14px}nav .pill i{width:32px;height:32px;font
  <div class="cards" id="cards"></div>
 </div></section>
 
+<style>
+.appg{max-width:1400px;margin:0 auto 40px;border-radius:44px;padding:56px 48px;background:radial-gradient(ellipse 70% 90% at 100% 0%,rgba(47,123,255,.35),transparent 60%),#07122b;border:1px solid var(--line);color:#e8f0ff}
+.appg .kicker{color:#a9c8ff}.appg h2{color:#fff}.appg>p{max-width:640px;color:#cfe0ff;font-size:18px;line-height:1.55;margin:14px 0 30px}
+.appg .feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:32px}
+.appg .feat div{background:rgba(255,255,255,.05);border:1px solid rgba(169,200,255,.18);border-radius:22px;padding:22px}
+.appg .feat b{display:block;color:#fff;font-size:18px;margin:10px 0 6px}.appg .feat span{color:#cfe0ff;font-size:15px;line-height:1.45}
+@media(max-width:900px){.appg{padding:40px 24px;border-radius:32px}.appg .feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.appg .feat{grid-template-columns:1fr}}
+</style>
+<section class="band" id="app" style="padding-top:0"><div class="wrap"><div class="appg">
+ <span class="kicker">Novo · App Gestor</span><h2>Seu negócio inteiro na palma da mão</h2>
+ <p>Além de trazer clientes, a Nexgen entrega o App Gestor: o sistema da sua empresa para controlar estoque, vendas e equipe, com relatórios claros. Funciona no celular e no computador.</p>
+ <div class="feat" id="feat"></div>
+ <a class="pill js-app" href="#contato">Quero conhecer o App Gestor <i>→</i></a>
+</div></div></section>
 <style>
 .pain{background:var(--card);border-radius:44px;max-width:1400px;margin:0 auto}
 .pain .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
@@ -243,6 +258,9 @@ const serv = [
  ['CRM de vendas','Painel com cada lead, o que ele quer e quem fechou. Nada se perde no WhatsApp.','<path d="M4 6h16M4 12h16M4 18h10"/>'],
  ['Relatório semanal','Quanto investiu, quantos contatos chegaram, quanto custou cada um e o que vamos mudar.','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>']
 ];
+const feat=[['Controle de estoque','Entradas, saídas e alerta de produto acabando.','<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/>'],['Vendas','Cada venda registrada na hora, por vendedor.','<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h12l2-8H7"/>'],['Relatórios','Faturamento, produtos campeões e metas em gráficos.','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],['Equipe e metas','Cada vendedor vê sua meta; o gestor vê tudo.','<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.5.6 4 2.8 4 6"/>']];
+if(document.getElementById('feat'))document.getElementById('feat').innerHTML=feat.map(([t,d,p])=>`<div>${ic(p).replace('#2f7bff','#a9c8ff')}<b>${t}</b><span>${d}</span></div>`).join('');
+document.querySelectorAll('.js-app').forEach(a=>{a.href=`https://wa.me/${WHATS}?text=${encodeURIComponent('Olá! Vi o site da Nexgen Leads e quero conhecer o App Gestor (estoque, vendas e relatórios).')}`;a.target='_blank';a.rel='noopener';});
 document.getElementById('cards').innerHTML = serv.map(([t,d,p]) => `<div class="card"><div class="ic">${ic(p)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 const cmp = [['Anúncios no Instagram e Facebook','Sim','Sim'],['Anúncios no Google','Às vezes','Sim'],['Artes com a sua marca','Básico','Sim'],['Instagram profissionalizado','Não','Sim'],['Site de captação próprio','Não','Sim'],['Código de rastreio em cada lead','Não','Sim'],['CRM com quem fechou e quanto','Não','Sim'],['Relatório em linguagem simples','Prints soltos','Toda semana']];
@@ -285,7 +303,7 @@ if(box&&window.THREE){try{
  const r1=new THREE.Mesh(new THREE.TorusGeometry(2.15,.018,8,180),ringM);r1.rotation.x=1.2;g.add(r1);
  const r2=new THREE.Mesh(new THREE.TorusGeometry(2.55,.01,8,180),new THREE.MeshBasicMaterial({color:0xa9c8ff,transparent:true,opacity:.45}));r2.rotation.set(.5,.9,0);g.add(r2);
  // pontos de navegação orbitando (cada um leva a uma parte do site)
- const hots=[...box.querySelectorAll('.hot')];const dots=hots.map((h,i)=>{const d=new THREE.Mesh(new THREE.SphereGeometry(.09,16,16),new THREE.MeshBasicMaterial({color:i===3?0xffffff:G}));const ring=i%2?r2:r1;ring.add(d);return{m:d,h,a:i/hots.length*Math.PI*2,rad:i%2?2.55:2.15}});
+ const hots=[...box.querySelectorAll('.hot')];const dots=hots.map((h,i)=>{const d=new THREE.Mesh(new THREE.SphereGeometry(.09,16,16),new THREE.MeshBasicMaterial({color:h.classList.contains('js-contato')?0xffffff:G}));const ring=i%2?r2:r1;ring.add(d);return{m:d,h,a:i/hots.length*Math.PI*2,rad:i%2?2.55:2.15}});
  const pv=new THREE.Vector3();
  // fibras de luz saindo do núcleo
  const fp=[],fc=[];const col=new THREE.Color(G);
