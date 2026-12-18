@@ -129,10 +129,16 @@ nav .pill{min-height:46px;font-size:14px}nav .pill i{width:32px;height:32px;font
 <style>
 .appg{max-width:1400px;margin:0 auto 40px;border-radius:44px;padding:56px 48px;background:radial-gradient(ellipse 70% 90% at 100% 0%,rgba(47,123,255,.35),transparent 60%),#07122b;border:1px solid var(--line);color:#e8f0ff}
 .appg .kicker{color:#a9c8ff}.appg h2{color:#fff}.appg>p{max-width:640px;color:#cfe0ff;font-size:18px;line-height:1.55;margin:14px 0 30px}
-.case{border-radius:22px;padding:20px 22px;margin:-14px 0 26px;background:linear-gradient(120deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.28)}
-.case .ct span{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2px;color:#050a16;background:#a9c8ff;border-radius:20px;padding:4px 10px}
-.case .ct b{display:block;font-size:22px;color:#fff;margin-top:10px}.case .ct small{color:#cfe0ff;font-size:14px}
-.case ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0}.case li{font-size:14px;font-weight:600;color:#e8f0ff;background:rgba(47,123,255,.2);border:1px solid rgba(169,200,255,.3);border-radius:20px;padding:6px 12px}.case li:before{content:'✓ ';color:#a9c8ff}
+.case{border-radius:26px;padding:26px;margin:-14px 0 26px;background:linear-gradient(135deg,rgba(47,123,255,.18),rgba(255,255,255,.03) 60%);border:1px solid rgba(169,200,255,.3)}
+.case .ch{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end;padding-bottom:18px;border-bottom:1px solid rgba(169,200,255,.18)}
+.case .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2px;color:#050a16;background:#a9c8ff;border-radius:20px;padding:4px 10px}
+.case .ch b{display:block;font-size:24px;color:#fff;margin-top:10px;letter-spacing:-.4px}.case .ch small{color:#cfe0ff;font-size:14px}
+.case .st{display:flex;gap:22px}.case .st div{text-align:left}.case .st b{display:block;font-size:30px;line-height:1;color:#fff;margin:0}.case .st span{display:block;font-size:12px;line-height:1.3;color:#a9c8ff;margin-top:4px}
+.case .cg{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-top:18px}
+.case .ci{display:flex;gap:12px;align-items:flex-start}.case .ci i{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#a9c8ff;background:rgba(47,123,255,.18);border:1px solid rgba(169,200,255,.3)}
+.case .ci b{display:block;color:#fff;font-size:15.5px}.case .ci span{display:block;color:#cfe0ff;font-size:14px;line-height:1.45;margin-top:2px}
+.case .cq{margin:20px 0 0;padding-top:16px;border-top:1px solid rgba(169,200,255,.18);color:#e8f0ff;font-size:15px;line-height:1.55;font-style:italic}.case .cq em{display:block;font-style:normal;color:#a9c8ff;font-size:13px;margin-top:4px}
+@media(max-width:620px){.case{padding:20px}.case .cg{grid-template-columns:1fr}.case .st{gap:16px}.case .st b{font-size:26px}}
 .apps2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 28px}.apps2 div{border-radius:20px;padding:16px 18px;background:linear-gradient(150deg,rgba(47,123,255,.22),rgba(47,123,255,.06));border:1px solid rgba(169,200,255,.3)}.apps2 .w{grid-column:span 2}.apps2 b{display:block;color:#fff;font-size:17px;margin-bottom:4px}.apps2 span{color:#cfe0ff;font-size:14.5px;line-height:1.45}
 @media(max-width:520px){.apps2{grid-template-columns:1fr}.apps2 .w{grid-column:auto}}
 .appg .row{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
@@ -168,8 +174,11 @@ nav .pill{min-height:46px;font-size:14px}nav .pill i{width:32px;height:32px;font
  <p>Além de trazer clientes, a Nexgen desenvolve apps de venda. O App Gestor e o App Vendedor rodam há 3 meses no dia a dia da <b style="color:#fff">loja Reserva São Luís</b>: notas, estoque, vendas, metas e finanças, no celular e no computador.</p>
  <div class="row"><div>
  <div class="feat" id="feat"></div>
- <div class="case"><div class="ct"><span>CASE REAL</span><b>Loja Reserva São Luís</b><small>Usa o App Gestor e o App Vendedor há 3 meses</small></div>
- <ul><li>Compras mais certeiras</li><li>Mais vendas</li><li>Estoque sob controle</li><li>Notas fiscais sob controle</li><li>Cada vendedor acompanhado</li></ul></div>
+ <div class="case">
+ <div class="ch"><div><span class="tag">CASE REAL</span><b>Loja Reserva São Luís</b><small>App Gestor + App Vendedor no dia a dia da loja</small></div>
+  <div class="st"><div><b>3</b><span>meses em operação</span></div><div><b>2</b><span>apps em uso</span></div><div><b>5</b><span>áreas com ganho</span></div></div></div>
+ <div class="cg"><div class="ci"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></i><div><b>Compras</b><span>Reposição guiada pelos mais vendidos e pela cobertura de estoque.</span></div></div><div class="ci"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><div><b>Vendas</b><span>Ranking de produtos e metas visíveis para a equipe todos os dias.</span></div></div><div class="ci"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/></svg></i><div><b>Estoque</b><span>Peças bipadas pela câmera, inventário e alerta de campeão em falta.</span></div></div><div class="ci"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg></i><div><b>Notas fiscais</b><span>Cada nota acompanhada até a entrada, com o valor parado à vista.</span></div></div><div class="ci"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.5.6 4 2.8 4 6"/></svg></i><div><b>Equipe de vendas</b><span>Meta e desempenho de cada vendedor acompanhados no dia a dia.</span></div></div></div>
+</div>
  <div class="apps2"><div><b>App Gestor</b><span>Para o dono e o gerente: a loja inteira num painel, com alertas e relatórios.</span></div><div><b>App Vendedor</b><span>Para a equipe: consulta estoque e preço na hora, e acompanha a própria meta.</span></div><div class="w"><b>App sob medida</b><span>Seu negócio tem um jeito próprio de vender? A gente cria o app para ele.</span></div></div>
  <a class="pill js-app" href="#contato">Quero um app de vendas <i>→</i></a>
  </div>
